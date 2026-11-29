@@ -1,7 +1,7 @@
 # T3 Code для macOS 12 / Intel
 
 Форк: `amstel8/t3code-legacy` (`origin`). Upstream: `pingdotgg/t3code`.
-В `main` влит тег upstream `v0.1.12`; локальная версия — `0.1.12`.
+В `main` влит тег upstream `v0.1.13`; локальная версия — `0.1.13`.
 Отличия форка и порядок следующих обновлений: [FORK.md](FORK.md). PR в upstream не нужен.
 
 ## Runtime
@@ -26,7 +26,7 @@ runtime, проверяет SHA256 и распаковывает в
 (`electronDist`), поэтому upstream runtime не должен попасть в артефакт.
 Зависимость npm нужна для типов и версии ABI, бинарники берём из нашего релиза.
 
-Исходная сборка доступна по SSH `macpro@10.0.1.124` в
+Исходная сборка доступна по SSH `macpro@10.0.1.134` в
 `/Users/macpro/Documents/chromium-build/projects/electron/src/out/ReleaseMacOS12`.
 Пароли в репозитории не сохранять.
 
@@ -46,7 +46,7 @@ Rust и системные build tools доступны через `/opt/local/b
 x64 ZIP, подписывает приложение ad-hoc и перепаковывает подписанный `.app`.
 Используется ZIP: `sips` на Monterey не конвертирует SVG-фон для DMG.
 
-Результат: `release/T3-Code-0.1.12-x64.zip`, `release/SHA256SUMS.txt`.
+Результат: `release/T3-Code-0.1.13-x64.zip`, `release/SHA256SUMS.txt`.
 Приложение теперь называется `T3 Code (Beta).app`.
 
 При обновлении Electron поменять версию зависимости, исключение

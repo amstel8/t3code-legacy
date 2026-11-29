@@ -59,7 +59,7 @@ cannot read SVG on Monterey. Server data lives outside the app bundle in
 
 ## Updating and rebuilding
 
-The current upstream baseline is **v0.1.12**. See [FORK.md](FORK.md) for the
+The current upstream baseline is **v0.1.13**. See [FORK.md](FORK.md) for the
 compatibility differences, regression checks and merge procedure to preserve them.
 
 `origin` is `amstel8/t3code-legacy`; `upstream` is `pingdotgg/t3code`.

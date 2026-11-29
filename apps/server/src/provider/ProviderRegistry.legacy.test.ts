@@ -36,6 +36,7 @@ it.each([
         slug: `opencode/${id}`,
         name: id,
         isCustom: false,
+        ...(id === "big-pickle" ? { isDefault: true, aliases: ["default"] } : {}),
         capabilities,
       })),
     } as const satisfies ServerProvider;
@@ -46,15 +47,23 @@ it.each([
       checkedAt: "2026-07-17T00:01:00.000Z",
       models: previousProvider.models.map((model) => ({
         ...model,
+        isDefault: false,
+        aliases: [],
         capabilities: descriptors === undefined ? null : { optionDescriptors: descriptors },
       })),
     } satisfies ServerProvider;
 
+    const mergedModels = ProviderRegistry.mergeProviderSnapshot(
+      previousProvider,
+      refreshedProvider,
+    ).models;
     assert.deepStrictEqual(
-      ProviderRegistry.mergeProviderSnapshot(previousProvider, refreshedProvider).models,
-      retain
-        ? refreshedProvider.models.map((model) => ({ ...model, capabilities }))
-        : refreshedProvider.models,
+      mergedModels,
+      refreshedProvider.models.map((model, index) => ({
+        ...model,
+        ...(retain ? { capabilities } : {}),
+        ...(index === 0 ? { isDefault: true, aliases: ["default"] } : {}),
+      })),
     );
   },
 );
