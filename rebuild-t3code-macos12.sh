@@ -4,10 +4,10 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
-export T3CODE_ELECTRON_DIST="${T3CODE_ELECTRON_DIST:-$HOME/.local/t3-build-tools/electron-45.4.1-macos12/dist}"
+export T3CODE_ELECTRON_DIST="${T3CODE_ELECTRON_DIST:-$HOME/.local/t3-build-tools/electron-45.6.0-macos12/dist}"
 # Pin the release and checksum together when upgrading our Electron.
-ELECTRON_URL="https://github.com/amstel8/legacy-brave-electron-opengl/releases/download/electron-v45.4.1-macos12-x64/electron-v45.4.1-macos12-darwin-x64.zip"
-ELECTRON_SHA256="d743a48f98215046a5fe6f36dd23dd5feee12ff0f97b85d25c35ed2b538d0231"
+ELECTRON_URL="https://github.com/amstel8/legacy-brave-electron-opengl/releases/download/electron-v45.6.0-macos12-x64/electron-v45.6.0-macos12-darwin-x64.zip"
+ELECTRON_SHA256="2ba1aeb6a66533870934391e080dd51e6466072d48931e83365009be179a4e1d"
 if [ ! -f "$T3CODE_ELECTRON_DIST/version" ]; then
   ELECTRON_CACHE="$(dirname "$T3CODE_ELECTRON_DIST")"
   mkdir -p "$ELECTRON_CACHE"
