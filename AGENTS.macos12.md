@@ -1,23 +1,23 @@
 # T3 Code для macOS 12 / Intel
 
 Форк: `amstel8/t3code-legacy` (`origin`). Upstream: `pingdotgg/t3code`.
-В `main` влит тег upstream `v0.1.14`; локальная версия — `0.1.14`.
+В `main` влит тег upstream `v0.1.15`; локальная версия — `0.1.15`.
 Отличия форка и порядок следующих обновлений: [FORK.md](FORK.md). PR в upstream не нужен.
 
 ## Runtime
 
-Теперь используем **собственный Electron 45.6.0**, собранный для Monterey,
+Теперь используем **собственный Electron 45.6.1**, собранный для Monterey,
 вместо прежнего пина на официальный 43.x. Официальный npm Electron 44
 по-прежнему требует macOS 13: одного изменения номера зависимости недостаточно.
 
-Источник: https://github.com/amstel8/legacy-brave-electron-opengl/releases/tag/electron-v45.6.0-macos12-x64
+Источник: https://github.com/amstel8/legacy-brave-electron-opengl/releases/tag/electron-v45.6.1-macos12-x64
 
-Архив: `electron-v45.6.0-macos12-darwin-x64.zip`.
-SHA256: `2ba1aeb6a66533870934391e080dd51e6466072d48931e83365009be179a4e1d`.
+Архив: `electron-v45.6.1-macos12-darwin-x64.zip`.
+SHA256: `1c05ebbd44db00358e74c64e4ee0e3d2806e742baaf8d6c76a73252e4bf43b59`.
 
 `rebuild-t3code-macos12.sh` скачивает этот конкретный релиз при отсутствии
 runtime, проверяет SHA256 и распаковывает в
-`~/.local/t3-build-tools/electron-45.6.0-macos12/dist`.
+`~/.local/t3-build-tools/electron-45.6.1-macos12/dist`.
 Можно задать другой распакованный runtime через `T3CODE_ELECTRON_DIST`:
 каталог должен содержать `Electron.app` и `version`, совпадающий с зависимостью
 `electron` в `apps/desktop/package.json`.
@@ -26,7 +26,7 @@ runtime, проверяет SHA256 и распаковывает в
 (`electronDist`), поэтому upstream runtime не должен попасть в артефакт.
 Зависимость npm нужна для типов и версии ABI, бинарники берём из нашего релиза.
 
-Исходная сборка доступна по SSH `macpro@10.0.1.144` в
+Исходная сборка хранится на удалённом Mac в
 `/Users/macpro/Documents/chromium-build/projects/electron/src/out/ReleaseMacOS12`.
 Пароли в репозитории не сохранять.
 
@@ -38,7 +38,7 @@ runtime, проверяет SHA256 и распаковывает в
 T3CODE_VERSION=<version> ./rebuild-t3code-macos12.sh
 ```
 
-Тулчейн: Node 24.13.1, pnpm 12.14.0 и vp в `~/.local/t3-build-tools`;
+Тулчейн: Node 24.13.1, pnpm 12.26.0 и vp в `~/.local/t3-build-tools`;
 Rust и системные build tools доступны через `/opt/local/bin`.
 Без `T3CODE_VERSION` скрипт сохраняет версию из `apps/desktop/package.json`.
 Скрипт устанавливает зависимости, выставляет версию через upstream
@@ -46,7 +46,7 @@ Rust и системные build tools доступны через `/opt/local/b
 x64 ZIP, подписывает приложение ad-hoc и перепаковывает подписанный `.app`.
 Используется ZIP: `sips` на Monterey не конвертирует SVG-фон для DMG.
 
-Результат: `release/T3-Code-0.1.14-x64.zip`, `release/SHA256SUMS.txt`.
+Результат: `release/T3-Code-0.1.15-x64.zip`, `release/SHA256SUMS.txt`.
 Приложение теперь называется `T3 Code (Beta).app`.
 
 При обновлении Electron поменять версию зависимости, исключение
